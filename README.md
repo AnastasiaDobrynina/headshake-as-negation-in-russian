@@ -2,7 +2,7 @@
 
 This repository contains the experimental materials, sample video and audio stimuli, anonymized data, and analysis scripts for the paper:
 
-**Dobrynina, Anastasiia (2026).** *Head Shake as a Marker of Sentential Negation in Spoken Russian.* HSE University.
+**Dobrynina, Anastasia (2026).** *Head Shake as a Marker of Sentential Negation in Spoken Russian.* HSE University.
 
 ## Overview
 
