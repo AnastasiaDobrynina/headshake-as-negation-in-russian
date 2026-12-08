@@ -1,8 +1,6 @@
 # Head Shake as a Marker of Sentential Negation in Spoken Russian
 
-This repository contains the experimental materials, sample video and audio stimuli, anonymized data, and analysis scripts for the paper:
-
-**Dobrynina, Anastasia (2026).** *Head Shake as a Marker of Sentential Negation in Spoken Russian.* HSE University.
+This repository contains the experimental materials: video stimuli, anonymized data, and analysis scripts for the paper **Dobrynina, Anastasia (2026).** *Head Shake as a Marker of Sentential Negation in Spoken Russian.* HSE University.
 
 ## Overview
 
@@ -15,7 +13,7 @@ Headshake-in-Spoken-Russian/
 ├── stimuli/
 │   ├── stimuli_contexts_and_sentences.csv   # Full list of 12 target and 12 filler item sets (Russian + glosses/translations)
 │   └── latin_square_lists.csv               # Distribution of the 96 videos across 4 experimental lists (V1–V4)
-├── video/                                 # Sample video stimuli for each condition (neg_word, neg_phrase, pos_word, pos_phrase, filler_ok, filler_bad)
+├── video/                                   # All the video stimuli across lists
 ├── data/
 │   └── prepared_trials.csv                  # Anonymized participant ratings and reading times (N = 27 recruited; 26 after screening)
 ├── analysis/
@@ -44,10 +42,6 @@ Statistical analysis was conducted in **R** using Cumulative Link Mixed Models (
 
 To reproduce the analysis and figures, open `analysis/analysis.R` in R/RStudio and run the script from the repository root directory.
 
-## Sample Stimuli
-
-Due to file size constraints on GitHub, the `samples/` directory provides representative video and audio recordings illustrating all experimental conditions (`neg_word`, `neg_phrase`, `pos_word`, `pos_phrase`, `filler_ok`, and `filler_bad`) as well as the neutral rising-falling intonation contour (IC3). The complete set of 96 video stimuli is available upon request [or via OSF: insert link].
-
 ## How to Cite
 
 If you use the materials, data, or code from this repository, please cite:
@@ -63,4 +57,4 @@ If you use the materials, data, or code from this repository, please cite:
 
 ## Contact
 
-For questions, comments, or access to the full set of video recordings, please contact Anastasiia Dobrynina at **aidobrynina12@gmail.com**.
+For questions or comments please contact Anastasiia Dobrynina at **aidobrynina12@gmail.com**.
