@@ -1,0 +1,25 @@
+item_id,item_type,verb_pair_id,verb_pair,item_label_ru,item_label_en,V1,V2,V3,V4
+T01,target,11,kupat' / iskupat',Алеша собака,Alyosha — dog,neg_word,neg_phrase,pos_word,pos_phrase
+T02,target,10,schitat' / poschitat',Андрей коробки,Andrey — boxes,neg_phrase,pos_word,pos_phrase,neg_word
+T03,target,1,chitat' / prochitat',Антон реферат,Anton — report,pos_word,pos_phrase,neg_word,neg_phrase
+T04,target,2,rezat' / porezat',Ахмед булочки,Akhmed — buns,pos_phrase,neg_word,neg_phrase,pos_word
+T05,target,5,menyat' / pomenyat',Венечка телефон,Venechka — phone,neg_word,neg_phrase,pos_word,pos_phrase
+T06,target,4,krasit' / pokrasit',Дима волосы,Dima — hair,neg_phrase,pos_word,pos_phrase,neg_word
+T07,target,8,sazhat' / posadit',Игорь семена,Igor — seeds,pos_word,pos_phrase,neg_word,neg_phrase
+T08,target,3,chinit' / pochinit',Леша выключатель,Lyosha — light switch,pos_phrase,neg_word,neg_phrase,pos_word
+T09,target,12,veshat' / povesit',Никита гирлянда,Nikita — fairy lights,neg_word,neg_phrase,pos_word,pos_phrase
+T10,target,7,gotovit' / prigotovit',Папа оладьи,Dad — pancakes,neg_phrase,pos_word,pos_phrase,neg_word
+T11,target,6,merit' / pomerit',Саша кроссовки,Sasha — sneakers,pos_word,pos_phrase,neg_word,neg_phrase
+T12,target,9,pit' / vypit',Фатима молоко,Fatima — milk,pos_phrase,neg_word,neg_phrase,pos_word
+F01,filler,7,gotovit' / prigotovit',Андрей второе,Andrey — main course (filler),filler_ok_neg,filler_bad_neg,filler_ok_pos,filler_bad_pos
+F02,filler,12,veshat' / povesit',Антон картина,Anton — painting (filler),filler_bad_neg,filler_ok_pos,filler_bad_pos,filler_ok_neg
+F03,filler,10,schitat' / poschitat',Валя билеты,Valya — tickets (filler),filler_ok_pos,filler_bad_pos,filler_ok_neg,filler_bad_neg
+F04,filler,5,menyat' / pomenyat',Дедушка ремешок,Grandpa — watch strap (filler),filler_bad_pos,filler_ok_neg,filler_bad_neg,filler_ok_pos
+F05,filler,3,chinit' / pochinit',Женя лампа,Zhenya — lamp (filler),filler_ok_neg,filler_bad_neg,filler_ok_pos,filler_bad_pos
+F06,filler,8,sazhat' / posadit',Илья семена,Ilya — seeds (filler),filler_bad_neg,filler_ok_pos,filler_bad_pos,filler_ok_neg
+F07,filler,2,rezat' / porezat',Кирилл помидоры,Kirill — tomatoes (filler),filler_ok_pos,filler_bad_pos,filler_ok_neg,filler_bad_neg
+F08,filler,9,pit' / vypit',Ксюша кофеин,Ksyusha — caffeine (filler),filler_bad_pos,filler_ok_neg,filler_bad_neg,filler_ok_pos
+F09,filler,11,kupat' / iskupat',Папа Алена,Dad — Alyona (filler),filler_ok_neg,filler_bad_neg,filler_ok_pos,filler_bad_pos
+F10,filler,6,merit' / pomerit',Папа комната,Dad — room (filler),filler_bad_neg,filler_ok_pos,filler_bad_pos,filler_ok_neg
+F11,filler,1,chitat' / prochitat',Светлана рассказы,Svetlana — short stories (filler),filler_ok_pos,filler_bad_pos,filler_ok_neg,filler_bad_neg
+F12,filler,4,krasit' / pokrasit',Слава скамейка,Slava — bench (filler),filler_bad_pos,filler_ok_neg,filler_bad_neg,filler_ok_pos
