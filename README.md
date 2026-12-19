@@ -12,12 +12,14 @@ In this study, we investigate whether the head shake (HS) in spoken Russian can 
 Headshake-in-Spoken-Russian/
 ├── stimuli/
 │   ├── stimuli_contexts_and_sentences.csv   # Full list of 12 target and 12 filler item sets (Russian + glosses/translations)
-│   └── latin_square_lists.csv               # Distribution of the 96 videos across 4 experimental lists (V1–V4)
-├── video/                                   # All the video stimuli across lists
+│   └── latin_square_lists.csv               # Distribution of the 96 videos across 4 experimental lists (V1 to V4)
+├── video/                                   # All video stimuli across lists
 ├── data/
-│   └── prepared_trials.csv                  # Anonymized participant ratings and reading times (N = 27 recruited; 26 after screening)
+│   ├── raw_pcibex_anonymized.csv            # Anonymized raw PCIbex log (N = 27 recruited; emails, comments, IP hashes, and User-Agent removed)
+│   └── prepared_trials.csv                  # Screened trial-level ratings and reading times used for modeling (N = 26 retained; 624 trials)
 ├── analysis/
-│   └── analysis.R                           # Data screening, CLMM modeling (ordinal), post-hoc tests (emmeans), and plots
+│   ├── data_preparation.ipynb               # PCIbex parsing, participant screening, descriptive statistics, and plots (Python)
+│   └── analysis.R                           # CLMM modeling (ordinal) and planned pairwise contrasts (emmeans)
 └── README.md
 ```
 
