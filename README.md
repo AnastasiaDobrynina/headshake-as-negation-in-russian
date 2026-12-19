@@ -9,17 +9,21 @@ In this study, we investigate whether the head shake (HS) in spoken Russian can 
 ## Repository Structure
 
 ```text
-Headshake-in-Spoken-Russian/
+headshake-as-negation-in-russian/
 ├── stimuli/
-│   ├── stimuli_contexts_and_sentences.csv   # Full list of 12 target and 12 filler item sets (Russian + glosses/translations)
-│   └── latin_square_lists.csv               # Distribution of the 96 videos across 4 experimental lists (V1 to V4)
-├── video/                                   # All video stimuli across lists
+│   ├── stimuli_contexts_and_sentences.csv       # Full list of 12 target and 12 filler item sets (Russian + glosses/translations)
+│   └── latin_square_lists.csv                   # Distribution of the 96 videos across 4 experimental lists (V1–V4)
+├── video/
+│   └── V1/ ... V4/                              # All 96 video stimuli grouped by list (named <list>_<stimulus_id>.mp4)
 ├── data/
-│   ├── raw_pcibex_anonymized.csv            # Anonymized raw PCIbex log (N = 27 recruited; emails, comments, IP hashes, and User-Agent removed)
-│   └── prepared_trials.csv                  # Screened trial-level ratings and reading times used for modeling (N = 26 retained; 624 trials)
+│   ├── raw_pcibex_anonymized.csv                # Anonymized raw PCIbex log (N = 27 recruited; emails, comments, IP hashes, and User-Agent removed)
+│   └── prepared_trials.csv                      # Screened trial-level ratings and reading times used for modeling (N = 26 retained; 624 trials)
 ├── analysis/
-│   ├── data_preparation.ipynb               # PCIbex parsing, participant screening, descriptive statistics, and plots (Python)
-│   └── analysis.R                           # CLMM modeling (ordinal) and planned pairwise contrasts (emmeans)
+│   ├── data_preparation.ipynb                   # PCIbex parsing, participant screening, descriptive statistics, and plots (Python)
+│   └── analysis.R                               # CLMM modeling (ordinal) and planned pairwise contrasts (emmeans)
+├── figures/
+│   ├── rating_distribution.png                  # Overall distribution of acceptability ratings
+│   └── ratings_by_polarity_and_condition.png    # Mean acceptability ratings (95% CI) by polarity and condition
 └── README.md
 ```
 
@@ -35,13 +39,13 @@ Headshake-in-Spoken-Russian/
 
 ## Data and Analysis
 
-The dataset (`data/prepared_trials.csv`) contains 624 observations from 26 native Russian speakers (after excluding 1 participant based on z-score screening criteria).
+The dataset (`data/prepared_trials.csv`) contains 624 observations from 26 native Russian speakers (after excluding 1 participant based on z-score screening criteria). In `data/raw_pcibex_anonymized.csv` and `data/prepared_trials.csv`, the `video_name` column preserves the original PCIbex filenames (e.g., `V3_V1-0001.mp4`), whereas the files in `video/` are renamed to `<list>_<stimulus_id>.mp4` (e.g., `V3_T01_pos_word.mp4`), where items `0001`–`0012` correspond to `T01`–`T12` and `0013`–`0024` correspond to `F01`–`F12`.
 
-Statistical analysis was conducted in **R** using Cumulative Link Mixed Models (CLMM):
+Data preprocessing, screening, descriptive statistics, and plots are reproduced in Python via `analysis/data_preparation.ipynb`. Statistical analysis was conducted in **R** using Cumulative Link Mixed Models (CLMM):
 * `ordinal` (Christensen, 2023) — for fitting CLMMs with crossed random intercepts for participants and items.
 * `emmeans` (Lenth, 2025) — for post-hoc pairwise comparisons.
 
-To reproduce the analysis, open `analysis/analysis.R` in R/RStudio and run the script from the repository root directory.
+To reproduce the statistical analysis, open `analysis/analysis.R` in R/RStudio and run the script from the repository root directory.
 
 ## How to Cite
 
@@ -49,7 +53,7 @@ If you use the materials, data, or code from this repository, please cite:
 
 ```bibtex
 @unpublished{dobrynina2026headshake,
-  author = {Dobrynina, Anastasiia},
+  author = {Dobrynina, Anastasia},
   title  = {Head Shake as a Marker of Sentential Negation in Spoken Russian},
   year   = {2026},
   note   = {Manuscript, HSE University}
@@ -58,4 +62,4 @@ If you use the materials, data, or code from this repository, please cite:
 
 ## Contact
 
-For questions or comments please contact Anastasiia Dobrynina at **aidobrynina12@gmail.com**.
+For questions or comments, please contact Anastasia Dobrynina at **aidobrynina12@gmail.com**.
