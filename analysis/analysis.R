@@ -2,8 +2,8 @@
 # Statistical Analysis: Head Shake as a Marker of Sentential Negation in Russian
 # Author: Anastasiia Dobrynina (HSE University)
 # ==============================================================================
-# Reproduces the Cumulative Link Mixed Model (CLMM) and planned pairwise
-# contrasts reported in Section 3.2 of the paper.
+# Reproduces the Cumulative Link Mixed Model (CLMM) and Tukey-adjusted pairwise
+# comparisons reported in Section 3.2 of the paper.
 # ==============================================================================
 
 library(tidyverse)
@@ -37,11 +37,11 @@ df <- read.csv(data_source, stringsAsFactors = FALSE)
 df <- df %>%
   mutate(
     condition = case_when(
-      item_type == "filler" & grammaticality == "ok"     ~ "filler_ok",
-      item_type == "filler" & grammaticality == "*"      ~ "filler_bad",
-      polarity == "neg" & scope == "word"                ~ "neg_word",
+      item_type == "filler" & grammaticality == "ok"      ~ "filler_ok",
+      item_type == "filler" & grammaticality == "*"       ~ "filler_bad",
+      polarity == "neg" & scope == "word"                 ~ "neg_word",
       polarity == "neg" & scope %in% c("group", "phrase") ~ "neg_phrase",
-      polarity == "pos" & scope == "word"                ~ "pos_word",
+      polarity == "pos" & scope == "word"                 ~ "pos_word",
       polarity == "pos" & scope %in% c("group", "phrase") ~ "pos_phrase"
     ),
     condition = factor(
@@ -73,44 +73,13 @@ model <- clmm(
 summary(model)
 
 # ------------------------------------------------------------------------------
-# 4. Planned pairwise contrasts (Section 3.2)
+# 4. Pairwise comparisons with Tukey adjustment (Section 3.2)
 # ------------------------------------------------------------------------------
-# Condition level order:
-#   1 = filler_bad, 2 = filler_ok, 3 = pos_word,
-#   4 = pos_phrase, 5 = neg_word,  6 = neg_phrase
+# reverse = TRUE aligns contrast signs with the comparisons reported in the text
+# (e.g., targets vs. filler_bad, negative vs. positive, targets vs. filler_ok).
 
 emm <- emmeans(model, ~ condition)
-
-# Baseline manipulation: grammatical vs. ungrammatical fillers
-contrast(emm, method = list(
-  "filler_ok vs filler_bad" = c(-1, 1, 0, 0, 0, 0)
-))
-
-# Targets vs. ungrammatical baseline
-contrast(emm, method = list(
-  "pos_word vs filler_bad"   = c(-1, 0, 1, 0, 0, 0),
-  "pos_phrase vs filler_bad" = c(-1, 0, 0, 1, 0, 0),
-  "neg_word vs filler_bad"   = c(-1, 0, 0, 0, 1, 0),
-  "neg_phrase vs filler_bad" = c(-1, 0, 0, 0, 0, 1)
-))
-
-# Negative targets vs. grammatical baseline
-contrast(emm, method = list(
-  "neg_word vs filler_ok"   = c(0, -1, 0, 0, 1, 0),
-  "neg_phrase vs filler_ok" = c(0, -1, 0, 0, 0, 1)
-))
-
-# Effect of polarity within each HS scope
-contrast(emm, method = list(
-  "neg_word vs pos_word"     = c(0, 0, -1, 0, 1, 0),
-  "neg_phrase vs pos_phrase" = c(0, 0, 0, -1, 0, 1)
-))
-
-# Effect of HS scope within each polarity
-contrast(emm, method = list(
-  "neg_word vs neg_phrase" = c(0, 0, 0, 0, 1, -1),
-  "pos_word vs pos_phrase" = c(0, 0, 1, -1, 0, 0)
-))
+pairs(emm, reverse = TRUE, adjust = "tukey")
 
 # ------------------------------------------------------------------------------
 # 5. Reproducibility info
